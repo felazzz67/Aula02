@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O final de Attack on Titan: Quem realmente foi o vilão?</title>
+    <!-- Fontes Cinematográficas do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #080a0f;
+            --bg-glass: rgba(18, 22, 31, 0.78);
+            --bg-card: rgba(25, 31, 44, 0.75);
+            --bg-card-hover: rgba(32, 40, 56, 0.9);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            
+            /* Paleta Azul (Muralhas / O Mar) */
+            --blue-primary: rgb(0, 76, 139);
+            --blue-bright: #0284c7;
+            --cyan-accent: #4fc4d9;
+            --cyan-glow: rgba(79, 196, 217, 0.25);
+            
+            /* Paleta Carmesim (Marley / Conflito) */
+            --marley-accent: #e05a47;
+            --marley-glow: rgba(224, 90, 71, 0.2);
+
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --shadow-elevated: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Modo Claro Refinado */
+        body.light-mode {
+            --bg-body: #f0f4f8;
+            --bg-glass: rgba(255, 255, 255, 0.88);
+            --bg-card: #ffffff;
+            --bg-card-hover: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --cyan-glow: rgba(0, 76, 139, 0.12);
+            --marley-glow: rgba(224, 90, 71, 0.1);
+            --border-subtle: rgba(0, 76, 139, 0.15);
+            --shadow-elevated: 0 20px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            /* Iluminação atmosférica sutil no fundo */
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(0, 76, 139, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 85% 35%, rgba(79, 196, 217, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(224, 90, 71, 0.1) 0%, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.75;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Barra de Progresso Luminosa */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--blue-primary), var(--cyan-accent), #a5f3fc);
+            box-shadow: 0 0 12px var(--cyan-accent);
+            z-index: 1000;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Navbar Flutuante com Vidro Fosco */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: 1.5px;
+            color: var(--cyan-accent);
+            text-transform: uppercase;
+        }
+
+        body.light-mode .brand-logo {
+            color: var(--blue-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            position: relative;
+            padding: 4px 0;
+            transition: color 0.25s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--cyan-accent);
+            transition: width 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-tema {
+            background: rgba(0, 76, 139, 0.25);
+            color: var(--text-main);
+            border: 1px solid rgba(79, 196, 217, 0.4);
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-tema:hover {
+            background: var(--blue-primary);
+            color: #ffffff;
+            border-color: var(--cyan-accent);
+            box-shadow: 0 0 15px var(--cyan-glow);
+        }
+
+        /* Wrapper Principal */
+        .container {
+            max-width: 980px;
+            margin: 40px auto 60px auto;
+            padding: 0 20px;
+        }
+
+        /* Seção Hero (Cabeçalho Cinematográfico) */
+        .hero-box {
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 48px 40px;
+            box-shadow: var(--shadow-elevated);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan-accent), transparent);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 76, 139, 0.35);
+            color: var(--cyan-accent);
+            border: 1px solid rgba(79, 196, 217, 0.35);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        body.light-mode .hero-badge {
+            background: rgba(0, 76, 139, 0.1);
+            color: var(--blue-primary);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.5rem, 3vw, 2.15rem);
+            font-weight: 700;
+            line-height: 1.35;
+            margin: 0 auto 18px auto;
+            max-width: 820px;
+            color: var(--text-main);
+        }
+
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 720px;
+            margin: 0 auto 32px auto;
+        }
+
+        /* Moldura da Imagem Principal */
+        .imagem-frame {
+            position: relative;
+            max-width: 720px;
+            margin: 0 auto;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(79, 196, 217, 0.35);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 25px rgba(0, 76, 139, 0.3);
+        }
+
+        .imagem-frame img {
+            width: 100%;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .imagem-frame:hover img {
+            transform: scale(1.03);
+        }
+
+        .imagem-caption {
+            background: linear-gradient(to top, rgba(8, 10, 15, 0.95), rgba(8, 10, 15, 0.6));
+            color: #e2e8f0;
+            padding: 14px 20px;
+            font-size: 0.9rem;
+            font-style: italic;
+            border-top: 1px solid rgba(79, 196, 217, 0.2);
+        }
+
+        /* Títulos de Seção */
+        .section-header {
+            text-align: center;
+            margin: 60px 0 28px 0;
+        }
+
+        .section-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.65rem;
+            margin: 0 0 8px 0;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+        }
+
+        .section-line {
+            width: 64px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue-primary), var(--cyan-accent));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Botões de Filtro */
+        .filtro-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .btn-filtro {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-filtro:hover {
+            color: var(--text-main);
+            border-color: var(--cyan-accent);
+        }
+
+        .btn-filtro.ativo {
+            background: linear-gradient(135deg, var(--blue-primary), var(--blue-bright));
+            color: #ffffff;
+            border-color: var(--cyan-accent);
+            box-shadow: 0 4px 16px var(--cyan-glow);
+        }
+
+        /* Grid Comparativo dos Dois Lados */
+        .lados-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 24px;
+        }
+
+        .lado-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeUp 0.45s ease;
+        }
+
+        .lado-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Destaque Azul para Paradis */
+        .lado-card.paradis {
+            border-top: 3px solid var(--cyan-accent);
+        }
+
+        .lado-card.paradis:hover {
+            box-shadow: 0 14px 34px var(--cyan-glow);
+        }
+
+        /* Destaque Carmesim para Marley */
+        .lado-card.marley {
+            border-top: 3px solid var(--marley-accent);
+        }
+
+        .lado-card.marley:hover {
+            box-shadow: 0 14px 34px var(--marley-glow);
+        }
+
+        .lado-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .paradis .lado-tag {
+            background: rgba(79, 196, 217, 0.15);
+            color: var(--cyan-accent);
+        }
+
+        body.light-mode .paradis .lado-tag {
+            color: var(--blue-primary);
+        }
+
+        .marley .lado-tag {
+            background: rgba(224, 90, 71, 0.15);
+            color: var(--marley-accent);
+        }
+
+        .lado-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            margin: 0 0 18px 0;
+            color: var(--text-main);
+        }
+
+        /* Lista com marcadores personalizados */
+        .lista-estilizada {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .lista-estilizada li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 16px;
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        .lista-estilizada li:last-child {
+            margin-bottom: 0;
+        }
+
+        .lista-estilizada li strong {
+            color: var(--text-main);
+        }
+
+        .paradis .lista-estilizada li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            top: 1px;
+            font-size: 0.75rem;
+            color: var(--cyan-accent);
+        }
+
+        .marley .lista-estilizada li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            top: 1px;
+            font-size: 0.75rem;
+            color: var(--marley-accent);
+        }
+
+        /* Abas de Personagens */
+        .personagens-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .tab-personagem {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .tab-avatar-mini {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(79, 196, 217, 0.2);
+            color: var(--cyan-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        .tab-personagem:hover {
+            border-color: var(--cyan-accent);
+            color: var(--text-main);
+        }
+
+        .tab-personagem.ativo {
+            background: linear-gradient(135deg, var(--blue-primary), #005fa3);
+            color: #ffffff;
+            border-color: var(--cyan-accent);
+            box-shadow: 0 6px 20px var(--cyan-glow);
+        }
+
+        .tab-personagem.ativo .tab-avatar-mini {
+            background: #ffffff;
+            color: var(--blue-primary);
+        }
+
+        .personagem-painel {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            animation: fadeUp 0.35s ease;
+        }
+
+        .personagem-emblema {
+            flex-shrink: 0;
+            width: 68px;
+            height: 68px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--blue-primary), var(--cyan-accent));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            box-shadow: 0 8px 20px var(--cyan-glow);
+        }
+
+        .personagem-info h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            margin: 6px 0 10px 0;
+        }
+
+        .personagem-tag {
+            display: inline-block;
+            background: rgba(79, 196, 217, 0.14);
+            color: var(--cyan-accent);
+            border: 1px solid rgba(79, 196, 217, 0.3);
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        body.light-mode .personagem-tag {
+            color: var(--blue-primary);
+        }
+
+        blockquote {
+            margin: 18px 0 0 0;
+            padding: 14px 20px;
+            background: rgba(0, 76, 139, 0.16);
+            border-left: 3px solid var(--cyan-accent);
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        /* Linha do Tempo Vertical Luminosa */
+        .timeline-wrapper {
+            position: relative;
+            padding-left: 32px;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .timeline-wrapper::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--cyan-accent), var(--blue-primary), var(--marley-accent));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .timeline-item:hover {
+            border-color: rgba(79, 196, 217, 0.45);
+        }
+
+        /* Nó circular na linha vertical */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--bg-body);
+            border: 3px solid var(--cyan-accent);
+            box-shadow: 0 0 10px var(--cyan-accent);
+            transition: background-color 0.25s;
+        }
+
+        .timeline-item.aberto::before {
+            background: var(--cyan-accent);
+        }
+
+        .timeline-header {
+            padding: 16px 22px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.98rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .timeline-chevron {
+            color: var(--cyan-accent);
+            font-size: 0.85rem;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item.aberto .timeline-chevron {
+            transform: rotate(180deg);
+        }
+
+        .timeline-body-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.32s ease;
+        }
+
+        .timeline-item.aberto .timeline-body-wrapper {
+            grid-template-rows: 1fr;
+        }
+
+        .timeline-body {
+            overflow: hidden;
+        }
+
+        .timeline-body-inner {
+            padding: 0 22px 18px 22px;
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 14px;
+        }
+
+        /* Enquete Interativa */
+        .enquete-box {
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            padding: 36px;
+            border-radius: 18px;
+            border: 1px solid rgba(79, 196, 217, 0.3);
+            box-shadow: var(--shadow-elevated);
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .enquete-pergunta {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 0 24px 0;
+        }
+
+        .opcao-voto {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            text-align: left;
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .radio-circle {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--cyan-accent);
+            flex-shrink: 0;
+            transition: background-color 0.2s;
+        }
+
+        .opcao-voto:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--cyan-accent);
+            transform: translateX(6px);
+            box-shadow: 0 4px 16px var(--cyan-glow);
+        }
+
+        .opcao-voto:hover .radio-circle {
+            background: var(--cyan-accent);
+        }
+
+        .resultado-barra-container {
+            margin-bottom: 18px;
+        }
+
+        .resultado-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.92rem;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .seu-voto-badge {
+            background: rgba(79, 196, 217, 0.2);
+            color: var(--cyan-accent);
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-left: 8px;
+        }
+
+        .barra-fundo {
+            width: 100%;
+            height: 12px;
+            background: rgba(148, 163, 184, 0.15);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .barra-preenchimento {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue-primary), var(--cyan-accent));
+            border-radius: 999px;
+            width: 0%;
+            transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-reset {
+            background: transparent;
+            color: var(--cyan-accent);
+            border: 1px solid rgba(79, 196, 217, 0.45);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: inherit;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 12px;
+            transition: all 0.2s;
+        }
+
+        .btn-reset:hover {
+            background: rgba(79, 196, 217, 0.15);
+        }
+
+        /* Botão Principal Externo (Paleta Azul Solicitada) */
+        .cta-footer {
+            text-align: center;
+            margin-top: 48px;
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgb(0, 76, 139), #0066b8);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 34px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            border: 1px solid #4fc4d9;
+            box-shadow: 0 8px 25px rgba(0, 76, 139, 0.55);
+            transition: all 0.3s ease;
+        }
+
+        .btn-link:hover {
+            background: linear-gradient(135deg, #0066b8, #0284c7);
+            box-shadow: 0 10px 30px rgba(79, 196, 217, 0.45);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 680px) {
+            .hero-box { padding: 30px 20px; }
+            .lados-grid { grid-template-columns: 1fr; }
+            .personagem-painel { flex-direction: column; padding: 22px; }
+            .enquete-box { padding: 24px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-bar"></div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="brand-logo">Shingeki no Kyojin</div>
+        <div class="nav-links">
+            <a href="#perspectivas">Perspectivas</a>
+            <a href="#personagens">Personagens</a>
+            <a href="#cronologia">Linha do Tempo</a>
+            <a href="#veredito">Veredito</a>
+        </div>
+        <button class="btn-tema" id="btnTema" onclick="alternarTema()">☀️ Modo Claro</button>
+    </nav>
+
+    <div class="container">
+        <!-- Cabeçalho Cinematográfico -->
+        <header class="hero-box">
+            <div class="hero-badge">✦ Dossiê Narrativo • O Ciclo do Ódio</div>
+            <h1>Quem realmente foi o primeiro vilão de Attack on Titan?</h1>
+            <p class="hero-subtitle">
+                A narrativa subverte a ideia tradicional de heróis e vilões ao revelar que a moralidade depende inteiramente do ponto de vista histórico e da necessidade de sobrevivência.
+            </p>
+
+            <div class="imagem-frame">
+                <img src="imagens/8d5aa4a704ecd8a2756d3ed05be3ee63.jpg" alt="Eren apontando para o mar">
+                <div class="imagem-caption">
+                    “Se matarmos todos os nossos inimigos do outro lado do mar... finalmente seremos livres?”
+                </div>
+            </div>
+        </header>
+
+        <!-- Seção 1: Comparação Lado a Lado -->
+        <div class="section-header" id="perspectivas">
+            <h2>Os Dois Lados do Conflito</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="filtro-box">
+            <button class="btn-filtro ativo" onclick="filtrarLados('todos', this)">Comparar Ambos os Lados</button>
+            <button class="btn-filtro" onclick="filtrarLados('paradis', this)">Muralhas (Paradis)</button>
+            <button class="btn-filtro" onclick="filtrarLados('marley', this)">Marley e o Mundo</button>
+        </div>
+
+        <div class="lados-grid" id="grid-lados">
+            <article class="lado-card paradis" id="card-paradis">
+                <span class="lado-tag">Perspectiva da Ilha</span>
+                <h3>O Lado das Muralhas (Eldianos)</h3>
+                <ul class="lista-estilizada">
+                    <li><strong>O trauma sem provocação:</strong> A queda da Muralha Maria, orquestrada pelos Guerreiros de Marley, dizimou civis inocentes que sequer sabiam da existência do mundo exterior.</li>
+                    <li><strong>A busca por liberdade:</strong> Eren Yeager e a Tropa de Exploração lutaram inicialmente apenas pelo direito básico de existir sem o medo constante de serem devorados.</li>
+                    <li><strong>A radicalização:</strong> Ao descobrirem que o mundo inteiro desejava seu extermínio, Eren optou pelo "Estrondo" — o genocídio global — para impedir que seu povo fosse destruído primeiro.</li>
+                </ul>
+            </article>
+
+            <article class="lado-card marley" id="card-marley">
+                <span class="lado-tag">Perspectiva Continental</span>
+                <h3>O Lado dos Marleyanos</h3>
+                <ul class="lista-estilizada">
+                    <li><strong>O peso da história:</strong> Durante quase dois milênios, o Império Eldiano usou o poder dos Titãs para subjugar, escravizar e dizimar povos inteiros pelo terror.</li>
+                    <li><strong>Vítimas que viraram algozes:</strong> Antigos oprimidos tomaram o poder e passaram a segregar eldianos em guetos, doutrinando crianças como Reiner e Bertholdt a acreditarem que destruir Paradis salvaria o mundo.</li>
+                    <li><strong>A ameaça existencial real:</strong> O temor global não era infundado; Paradis realmente possuía a arma definitiva capaz de destruir toda a vida na Terra — algo que se concretizou.</li>
+                </ul>
+            </article>
+        </div>
+
+        <!-- Seção 2: Dossiê de Personagens -->
+        <div class="section-header" id="personagens">
+            <h2>Dossiê Moral dos Protagonistas</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="personagens-tabs">
+            <button class="tab-personagem ativo" onclick="mudarPersonagem('eren', this)">
+                <span class="tab-avatar-mini">EY</span> Eren Yeager
+            </button>
+            <button class="tab-personagem" onclick="mudarPersonagem('reiner', this)">
+                <span class="tab-avatar-mini">RB</span> Reiner Braun
+            </button>
+            <button class="tab-personagem" onclick="mudarPersonagem('zeke', this)">
+                <span class="tab-avatar-mini">ZY</span> Zeke Yeager
+            </button>
+            <button class="tab-personagem" onclick="mudarPersonagem('armin', this)">
+                <span class="tab-avatar-mini">AA</span> Armin Arlert
+            </button>
+        </div>
+
+        <div class="personagem-painel" id="painel-personagem"></div>
+
+        <!-- Seção 3: Linha do Tempo Vertical -->
+        <div class="section-header" id="cronologia">
+            <h2>Linha do Tempo do Ciclo de Ódio</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="timeline-wrapper">
+            <div class="timeline-item" onclick="toggleTimeline(this)">
+                <div class="timeline-header">
+                    <span>1. O Império Eldiano e o Pacto de Renúncia (Passado)</span>
+                    <span class="timeline-chevron">▼</span>
+                </div>
+                <div class="timeline-body-wrapper">
+                    <div class="timeline-body">
+                        <div class="timeline-body-inner">
+                            Após 1.700 anos de domínio brutal usando os Titãs, o 145º Rei Karl Fritz sentiu remorso pelos crimes de Eldia. Ele recuou para a Ilha Paradis, ergueu as três muralhas e apagou a memória de seu povo, fazendo um voto secreto de nunca retaliar caso Marley atacasse.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item" onclick="toggleTimeline(this)">
+                <div class="timeline-header">
+                    <span>2. A Queda da Muralha Maria (Ano 845)</span>
+                    <span class="timeline-chevron">▼</span>
+                </div>
+                <div class="timeline-body-wrapper">
+                    <div class="timeline-body">
+                        <div class="timeline-body-inner">
+                            Buscando roubar o Titã Fundador e os recursos naturais de Paradis, Marley envia quatro crianças guerreiras (Reiner, Bertholdt, Annie e Marcel). O rompimento do portão de Shiganshina inicia o trauma de Eren e causa a morte de sua mãe.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item" onclick="toggleTimeline(this)">
+                <div class="timeline-header">
+                    <span>3. A Descoberta do Porão e o Ataque a Liberio (Ano 854)</span>
+                    <span class="timeline-chevron">▼</span>
+                </div>
+                <div class="timeline-body-wrapper">
+                    <div class="timeline-body">
+                        <div class="timeline-body-inner">
+                            Ao descobrir que a humanidade fora das muralhas está viva e planeja uma guerra de extermínio contra Paradis, Eren infiltra-se em Marley e ataca durante a declaração de guerra de Willy Tybur, invertendo os papéis de vítima e agressor.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item" onclick="toggleTimeline(this)">
+                <div class="timeline-header">
+                    <span>4. O Estrondo (O Clímax)</span>
+                    <span class="timeline-chevron">▼</span>
+                </div>
+                <div class="timeline-body-wrapper">
+                    <div class="timeline-body">
+                        <div class="timeline-body-inner">
+                            Eren liberta os milhões de Titãs Colossais das muralhas para pisar o mundo exterior, forçando antigos inimigos — soldados de Marley e membros da Tropa de Exploração — a se unirem para detê-lo.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção 4: Enquete Interativa -->
+        <div class="section-header" id="veredito">
+            <h2>O Veredito é Seu</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="enquete-box">
+            <p class="enquete-pergunta">No fim das contas, quem você considera o verdadeiro vilão da obra?</p>
+
+            <div id="opcoes-enquete">
+                <button class="opcao-voto" onclick="votar('eren')">
+                    <span class="radio-circle"></span>
+                    <span>Eren Yeager — Pela escolha do genocídio global</span>
+                </button>
+                <button class="opcao-voto" onclick="votar('marley')">
+                    <span class="radio-circle"></span>
+                    <span>O Governo de Marley — Pelo imperialismo, guetos e ataques</span>
+                </button>
+                <button class="opcao-voto" onclick="votar('fritz')">
+                    <span class="radio-circle"></span>
+                    <span>O Rei Karl Fritz — Por fugir e deixar seu povo cego à própria sorte</span>
+                </button>
+                <button class="opcao-voto" onclick="votar('ciclo')">
+                    <span class="radio-circle"></span>
+                    <span>Ninguém — O vilão é a própria natureza humana presa ao ciclo de vingança</span>
+                </button>
+            </div>
+
+            <div id="resultados-enquete" style="display: none;"></div>
+        </div>
+
+        <!-- Botão de Destino Externo -->
+        <div class="cta-footer">
+            <a href="https://shingekinokyojin.fandom.com/pt-br/wiki/Shingeki_no_Kyojin_Wiki" target="_blank" class="btn-link">
+                Explorar Universo na Wiki Oficial ↗
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // 1. Barra de Progresso de Leitura
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const percentual = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+            document.getElementById('progress-bar').style.width = percentual + '%';
+        });
+
+        // 2. Alternar Modo Claro / Escuro
+        function alternarTema() {
+            document.body.classList.toggle('light-mode');
+            const btn = document.getElementById('btnTema');
+            btn.textContent = document.body.classList.contains('light-mode') ? '🌙 Modo Escuro' : '☀️ Modo Claro';
+        }
+
+        // 3. Filtrar Perspectivas
+        function filtrarLados(modo, botaoClicado) {
+            document.querySelectorAll('.btn-filtro').forEach(btn => btn.classList.remove('ativo'));
+            botaoClicado.classList.add('ativo');
+
+            const paradis = document.getElementById('card-paradis');
+            const marley = document.getElementById('card-marley');
+
+            paradis.style.display = (modo === 'todos' || modo === 'paradis') ? 'block' : 'none';
+            marley.style.display = (modo === 'todos' || modo === 'marley') ? 'block' : 'none';
+        }
+
+        // 4. Dossiê de Personagens
+        const dadosPersonagens = {
+            eren: {
+                iniciais: "EY",
+                nome: "Eren Yeager",
+                faccao: "Ilha de Paradis • Facção Jaegerista",
+                texto: "Começou como o garoto que queria exterminar todos os monstros para ser livre, mas descobriu que os verdadeiros monstros eram os conflitos humanos. Escolheu carregar o pecado do Estrondo para garantir uma vida longa aos seus amigos.",
+                citacao: "“Eu só continuo seguindo em frente... até destruir todos os meus inimigos.”"
+            },
+            reiner: {
+                iniciais: "RB",
+                nome: "Reiner Braun",
+                faccao: "Guerreiros de Marley",
+                texto: "Criado para odiar os 'demônios da ilha', infiltrou-se nas muralhas e descobriu que as pessoas ali eram idênticas à sua própria família. Viveu dividido entre a culpa esmagadora e o dever militar.",
+                citacao: "“Não havia demônios naquela ilha. Havia apenas pessoas... e eu sabia disso.”"
+            },
+            zeke: {
+                iniciais: "ZY",
+                nome: "Zeke Yeager",
+                faccao: "Guerreiros de Marley • Plano da Eutanásia",
+                texto: "Traumatizado pela radicalização dos pais, acreditava que a única forma pacífica de salvar o mundo e poupar os eldianos do sofrimento era impedir que novos eldianos nascessem.",
+                citacao: "“Se nunca tivéssemos nascido, não precisaríamos sofrer.”"
+            },
+            armin: {
+                iniciais: "AA",
+                nome: "Armin Arlert",
+                faccao: "Tropa de Exploração • Aliança Global",
+                texto: "Representa a tentativa desesperada de diálogo e compreensão mútua, mesmo reconhecendo que qualquer pessoa que queira mudar algo precisa estar disposta a abandonar sua humanidade.",
+                citacao: "“Quem não consegue abandonar nada, não consegue mudar nada.”"
+            }
+        };
+
+        function mudarPersonagem(chave, botaoClicado) {
+            if (botaoClicado) {
+                document.querySelectorAll('.tab-personagem').forEach(tab => tab.classList.remove('ativo'));
+                botaoClicado.classList.add('ativo');
+            }
+
+            const p = dadosPersonagens[chave];
+            const painel = document.getElementById('painel-personagem');
+            painel.style.animation = 'none';
+            painel.offsetHeight; // Força reinício da animação
+            painel.style.animation = 'fadeUp 0.35s ease';
+
+            painel.innerHTML = `
+                <div class="personagem-emblema">${p.iniciais}</div>
+                <div class="personagem-info">
+                    <span class="personagem-tag">${p.faccao}</span>
+                    <h3>${p.nome}</h3>
+                    <p style="margin: 0; color: var(--text-muted);">${p.texto}</p>
+                    <blockquote>${p.citacao}</blockquote>
+                </div>
+            `;
+        }
+
+        mudarPersonagem('eren');
+
+        // 5. Linha do Tempo Expansível
+        function toggleTimeline(elemento) {
+            elemento.classList.toggle('aberto');
+        }
+
+        // 6. Enquete Interativa
+        const votosIniciais = { eren: 34, marley: 28, fritz: 14, ciclo: 52 };
+        const nomesOpcoes = {
+            eren: "Eren Yeager",
+            marley: "O Governo de Marley",
+            fritz: "O Rei Karl Fritz",
+            ciclo: "O Ciclo de Ódio da Humanidade"
+        };
+
+        function obterVotos() {
+            const salvos = localStorage.getItem('aot_votos');
+            return salvos ? JSON.parse(salvos) : { ...votosIniciais };
+        }
+
+        function votar(escolha) {
+            const votos = obterVotos();
+            votos[escolha] += 1;
+            localStorage.setItem('aot_votos', JSON.stringify(votos));
+            localStorage.setItem('aot_ja_votou', escolha);
+            mostrarResultados();
+        }
+
+        function resetarVoto() {
+            localStorage.removeItem('aot_ja_votou');
+            document.getElementById('opcoes-enquete').style.display = 'block';
+            document.getElementById('resultados-enquete').style.display = 'none';
+        }
+
+        function mostrarResultados() {
+            const votos = obterVotos();
+            const total = Object.values(votos).reduce((a, b) => a + b, 0);
+            const escolhaUsuario = localStorage.getItem('aot_ja_votou');
+
+            let html = '';
+            for (const chave in votos) {
+                const porcentagem = Math.round((votos[chave] / total) * 100);
+                const tagVoto = chave === escolhaUsuario ? `<span class="seu-voto-badge">Seu voto</span>` : '';
+                html += `
+                    <div class="resultado-barra-container">
+                        <div class="resultado-info">
+                            <span>${nomesOpcoes[chave]}${tagVoto}</span>
+                            <span>${porcentagem}% (${votos[chave]} votos)</span>
+                        </div>
+                        <div class="barra-fundo">
+                            <div class="barra-preenchimento" style="width: 0%;" data-target="${porcentagem}%"></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            html += `<button class="btn-reset" onclick="resetarVoto()">Alterar meu voto</button>`;
+
+            document.getElementById('opcoes-enquete').style.display = 'none';
+            const divResultados = document.getElementById('resultados-enquete');
+            divResultados.innerHTML = html;
+            divResultados.style.display = 'block';
+
+            // Anima as barras suavemente após renderizar
+            requestAnimationFrame(() => {
+                divResultados.querySelectorAll('.barra-preenchimento').forEach(barra => {
+                    barra.style.width = barra.getAttribute('data-target');
+                });
+            });
+        }
+
+        if (localStorage.getItem('aot_ja_votou')) {
+            mostrarResultados();
+        }
+    </script>
+</body>
+</html>
